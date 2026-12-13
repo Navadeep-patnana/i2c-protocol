@@ -2,16 +2,7 @@
 Two fpga board wired communication using i2c protocol
 # FPGA-to-FPGA Communication using I2C (Verilog HDL)
 
-![Verilog](https://img.shields.io/badge/HDL-Verilog-blue)
-![FPGA](https://img.shields.io/badge/FPGA-Artix--7-orange)
-![Tool](https://img.shields.io/badge/Tool-Vivado-red)
-![Status](https://img.shields.io/badge/Hardware-Verified-brightgreen)
-
 An I2C **master** and **slave** designed from scratch in Verilog, running on two separate FPGA boards and communicating over just two wires: SDA and SCL. The design has been tested on hardware, with successful board-to-board communication.
-
-<p align="center">
-  <img src="images/hardware_setup.png" alt="Two FPGA boards connected for I2C" width="320">
-</p>
 
 ## Contents
 
@@ -35,7 +26,12 @@ An I2C **master** and **slave** designed from scratch in Verilog, running on two
 
 ## Architecture
 
-![System architecture](images/architecture.png)
+```mermaid
+flowchart LR
+    M["FPGA 1<br>I2C Master"] -- SCL --> S["FPGA 2<br>I2C Slave"]
+    M <-- SDA --> S
+    M --- G["Common GND"] --- S
+```
 
 ## How It Works
 
@@ -154,8 +150,6 @@ A START or STOP detected in any state restarts or resets the slave.
 
 - Communication between the two FPGA boards was verified on hardware.
 - In simulation, the slave matched address `0x50`, stored `0xA5` and returned it on a read.
-
-![Slave simulation waveform](images/slave_simulation.png)
 
 ## Future Scope
 
